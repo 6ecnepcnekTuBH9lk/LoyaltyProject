@@ -1,0 +1,10 @@
+{
+  "name": "partner-loyalty-course-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"compile": "node tools/compile.cjs"},
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "solc": "0.8.30"
+  }
+}

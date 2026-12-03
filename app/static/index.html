@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Partner Loyalty</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<main>
+  <header><div><span class="eyebrow">ПРОГРАММА ЛОЯЛЬНОСТИ · ERC-20</span><h1>Partner Loyalty<span class="dot">.</span></h1><p>Одна программа бонусов для магазинов и покупателей.</p></div><span class="badge">Локальная EVM</span></header>
+  <aside class="notice">Локальная EVM использует тестовые аккаунты. Состояние цепочки сбрасывается при перезапуске сервера.</aside>
+  <section class="stats" aria-label="Статистика"><article><span>Баллы в обращении</span><strong id="supply">-</strong><small>PLT · лимит 1 000 000</small></article><article><span>Всего начислено</span><strong id="issued">-</strong><small>5% от суммы покупки</small></article><article><span>Всего использовано</span><strong id="redeemed">-</strong><small>1 PLT = 1 ₽ скидки</small></article></section>
+  <section class="workspace">
+    <div class="panel"><div class="panel-head"><h2>Операции</h2><span class="step">01</span></div><label>Действовать от имени<select id="actor"></select></label>
+      <div id="wallet" class="wallet"></div>
+      <form id="reward-form" hidden><h3>Начислить за покупку</h3><label>Покупатель<select name="customer" class="buyers"></select></label><div class="row"><label>Номер покупки<input name="purchase_id" value="BOOK-001" maxlength="80" required></label><label>Сумма, ₽<input name="rubles" value="2000.00" inputmode="decimal" required></label></div><p class="hint">Баллы округляются вниз до целого. Минимальная покупка для начисления: 20 ₽.</p><button type="submit">Начислить баллы</button></form>
+      <div id="buyer-actions" hidden><form id="approve-form"><h3>Разрешить списание</h3><label>Лимит для контракта, PLT<input name="points" type="number" min="0" max="1000000" value="40" required></label><p class="hint">Разрешение само по себе не списывает баллы. Ноль отзывает разрешение.</p><button class="secondary" type="submit">Выдать разрешение</button></form>
+      <form id="redeem-form"><h3>Использовать у партнёра</h3><label>Магазин<select name="store" class="stores"></select></label><div class="row"><label>Номер заказа<input name="order_id" value="COFFEE-001" maxlength="80" required></label><label>Баллы<input name="points" type="number" min="1" max="1000000" value="40" required></label></div><button type="submit">Списать баллы</button></form>
+      <form id="transfer-form"><h3>Передать покупателю</h3><div class="row"><label>Получатель<select name="recipient" class="buyers"></select></label><label>Баллы<input name="points" type="number" min="1" max="1000000" value="10" required></label></div><button class="secondary" type="submit">Перевести PLT</button></form></div>
+      <form id="store-form" hidden><h3>Управление партнёрами</h3><label>Магазин<select name="store" class="stores-all"></select></label><label>Статус<select name="enabled"><option value="true">Подключён</option><option value="false">Отключён</option></select></label><button type="submit">Обновить статус</button></form>
+      <div id="feedback" role="status" aria-live="polite"></div>
+    </div>
+    <div class="right-column"><section class="panel"><div class="panel-head"><h2>Покупатели и партнёры</h2><span class="step">02</span></div><div id="account-list"></div></section><section class="panel chain"><div class="panel-head"><h2>Контракты в цепочке</h2><span class="step">03</span></div><p class="hint">Нажмите на адрес, чтобы скопировать. Подробности транзакции доступны в журнале ниже.</p><label>Программа<button id="program-address" class="address" type="button"></button></label><label>Токен ERC-20<button id="token-address" class="address" type="button"></button></label><div id="chain-info" class="hint"></div></section></div>
+  </section>
+  <section class="panel history"><div class="panel-head"><h2>Журнал событий блокчейна</h2><button id="refresh" class="secondary" type="button">Обновить</button></div><p class="hint">Записи прочитаны из событий контрактов. Начисление создаёт баллы, использование сжигает их.</p><div class="table-wrap"><table><thead><tr><th>Блок</th><th>Операция</th><th>Участники</th><th>Баллы / статус</th><th>Транзакция</th></tr></thead><tbody id="history"></tbody></table></div></section>
+  <footer>Partner Loyalty · Solidity 0.8.30 / OpenZeppelin 5.4.0 / Python</footer>
+</main>
+<dialog id="tx-dialog"><div class="panel-head"><h2>Транзакция</h2><button id="close-dialog" class="secondary">Закрыть</button></div><pre id="tx-details"></pre></dialog>
+<script src="/static/app.js"></script>
+</body></html>
